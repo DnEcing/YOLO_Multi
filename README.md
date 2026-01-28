@@ -1,44 +1,60 @@
-# 项目基于Ultralytics版YOLO代码实现，双模态输入模型
-## 一、环境
-1. 已有v8环境配置
+# Project based on Ultralytics YOLO code implementation with multimodal input model
+
+## I. Environment Setup
+
+1. Existing v8 environment configuration
+```
 pip uninstall ultralytics
 pip install -e .
+```
 
-2. 新环境配置
-创建环境，进入环境
+2. New environment configuration
+Create and enter environment
+```
 conda create -n myenv python==3.10
 conda activate myenv
+```
 
-自动安装所有需要的包
+Automatically install all required packages
+```
 pip install -e .
+```
 
-安装pytorch
+Install PyTorch
+```
 pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+```
 
-## 二、参数说明
-在YOLOv12源码的基础上，此代码新增参数如下：  
-改为3即变为原YOLOv12模型,6则为RGB+红外,只能3或6其他通道数会报错，两个文件修改要保持一致
-1. 训练配置文件：ultralytics/cfg/default.yaml
+## II. Parameter Description
+
+Based on the YOLOv12 source code, the following additional parameters have been added to this code:
+Change to 3 to become the original YOLOv12 model, 6 for RGB + infrared. Only 3 or 6 are allowed, other channel numbers will cause errors. Both files must be modified consistently.
+
+1. Training configuration file: ultralytics/cfg/default.yaml
 ```
 ch: 6 # 6 or 3
 ```
-2. 模型配置文件：multimodal_models\v12\yolov12.yaml
+
+2. Model configuration file: multimodal_models\v12\yolov12.yaml
 ```
 ch: 6 # 6 or 3
 ```
 
-## 三、数据集准备
-数据集文件夹需严格按下面命名：
+## III. Dataset Preparation
+
+Dataset folder must follow the naming convention strictly:
 ```
 |-datasets
     |-LLVIP700
         |-images
-        |-images_ir  # 额外的图片文件夹，放红外图
+        |-images_ir  # Additional image folder, contains infrared images
         |-labels
 ```
 
-代码基于YOLOv8官方代码实现，除以上新增参数，训练、改模型等任何操作均与YOLOv8官方代码完全一致
-## 四、训练/验证/检测
-运行main.py即可  
-提供了一个在LLVIP数据集上训练好的多模态预训练权重.pt  
-提供了700张LLVIP数据集用来测试跑通
+The code is based on the official YOLOv8 code implementation. Except for the additional parameters mentioned above, all other operations such as training and model modification are exactly the same as the official YOLOv8 code.
+
+## IV. Training/Validation/Detection
+
+Run main.py directly.
+A pre-trained multimodal weight file (.pt) trained on the LLVIP dataset is provided.
+700 LLVIP dataset images are provided for testing and validation.
